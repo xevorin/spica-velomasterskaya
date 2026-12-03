@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спица — веломастерская</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF1F5;
+    --ink: #14213D;
+    --cobalt: #2747D9;
+    --chain: #FF6B1A;
+    --steel: #8A94A6;
+    --muted: #55607A;
+    --white: #FFFFFF;
+    --display: "Unbounded", system-ui, sans-serif;
+    --body: "Manrope", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--chain); outline-offset: 3px; }
+
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+  /* Шапка */
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-block: 24px;
+  }
+  .logo {
+    font-family: var(--display); font-weight: 800; font-size: 26px;
+    text-decoration: none; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo svg { width: 30px; height: 30px; }
+  .top nav { display: flex; gap: 28px; font-weight: 600; }
+  .top nav a { text-decoration: none; }
+  .top nav a:hover { color: var(--cobalt); }
+
+  /* Первый экран */
+  .hero {
+    position: relative;
+    min-height: 640px;
+    display: grid; align-items: center;
+    padding-block: 40px 80px;
+  }
+  .hero h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(44px, 7vw, 92px);
+    line-height: 0.98; letter-spacing: -0.035em;
+    max-width: 9ch;
+    position: relative; z-index: 2;
+  }
+  .hero p {
+    max-width: 34ch; margin-top: 28px; font-size: 20px;
+    position: relative; z-index: 2;
+  }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; position: relative; z-index: 2; }
+
+  .wheel {
+    position: absolute; z-index: 1;
+    right: -180px; top: 50%;
+    width: 700px; height: 700px;
+    margin-top: -350px;
+    pointer-events: none;
+  }
+  .wheel svg { width: 100%; height: 100%; display: block; }
+
+  .btn {
+    display: inline-block; text-decoration: none; cursor: pointer;
+    font: 700 17px/1 var(--body);
+    padding: 18px 28px; border-radius: 999px; border: 2px solid var(--ink);
+    background: transparent; color: var(--ink);
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-main { background: var(--chain); border-color: var(--chain); color: var(--white); }
+  .btn-main:hover { background: var(--ink); border-color: var(--ink); }
+
+  section { padding-block: 96px; }
+  h2 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.05; letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+  .lead { max-width: 52ch; color: #3A4660; margin-bottom: 48px; }
+
+  /* Прайс */
+  .prices { background: var(--white); }
+  .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; }
+  .price-grid h3 {
+    font-family: var(--display); font-weight: 500; font-size: 22px;
+    color: var(--cobalt); margin: 8px 0 12px;
+  }
+  .row {
+    display: flex; align-items: baseline; gap: 10px;
+    padding-block: 12px; border-bottom: 1px solid #DCE1EA;
+  }
+  .row span:first-child { flex: 0 1 auto; }
+  .row .dots { flex: 1; border-bottom: 2px dotted var(--steel); transform: translateY(-5px); min-width: 20px; }
+  .row b { font-weight: 700; white-space: nowrap; }
+  .note { margin-top: 28px; color: var(--muted); font-size: 15px; }
+
+  /* Шаги */
+  .steps-list {
+    list-style: none; counter-reset: step;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .steps-list li { counter-increment: step; position: relative; padding-top: 72px; }
+  .steps-list li::before {
+    content: counter(step);
+    position: absolute; top: 0; left: 0;
+    width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center;
+    font: 700 22px/1 var(--display);
+    background: var(--ink); color: var(--white);
+  }
+  .steps-list li:not(:last-child)::after {
+    content: ""; position: absolute; top: 25px; left: 64px; right: -12px;
+    border-top: 2px dashed var(--steel);
+  }
+  .steps-list h3 { font-family: var(--display); font-weight: 500; font-size: 20px; margin-bottom: 8px; }
+  .steps-list p { color: #3A4660; font-size: 16px; }
+
+  /* Хранение */
+  .storage { background: var(--cobalt); color: var(--white); }
+  .storage .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .storage p { max-width: 46ch; opacity: .9; }
+  .storage .price-tag {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(56px, 8vw, 110px); line-height: 1; letter-spacing: -0.04em;
+  }
+  .storage .price-tag small { display: block; font: 600 18px/1.4 var(--body); letter-spacing: 0; margin-top: 10px; opacity: .85; }
+
+  /* Запись */
+  .book .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  form { display: grid; gap: 18px; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+  input, select {
+    font: 400 17px var(--body); color: var(--ink);
+    padding: 14px 16px; border-radius: 12px;
+    border: 2px solid #C9D0DC; background: var(--white);
+  }
+  input:focus, select:focus { border-color: var(--cobalt); outline: none; }
+  form .btn { justify-self: start; margin-top: 6px; }
+  .done {
+    display: none; padding: 18px 20px; border-radius: 12px;
+    background: var(--white); border-left: 6px solid var(--cobalt); font-weight: 600;
+  }
+  .done.show { display: block; }
+
+  .contacts dl { display: grid; gap: 22px; margin-top: 8px; }
+  .contacts dt { color: var(--muted); font-size: 15px; }
+  .contacts dd { font-size: 20px; font-weight: 600; }
+
+  footer { padding-block: 32px; border-top: 1px solid #D3D9E3; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .top nav { display: none; }
+    .hero { min-height: auto; padding-block: 24px 460px; }
+    .wheel { width: 460px; height: 460px; top: auto; bottom: 10px; right: -140px; margin-top: 0; }
+    .price-grid, .storage .wrap, .book .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .steps-list { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .steps-list li::after { display: none; }
+    section { padding-block: 72px; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 17px; }
+    .steps-list { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="logo" href="#">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#14213D" stroke-width="4"/><circle cx="15" cy="15" r="3" fill="#FF6B1A"/></svg>
+    Спица
+  </a>
+  <nav aria-label="Разделы">
+    <a href="#prices">Цены</a>
+    <a href="#how">Как работаем</a>
+    <a href="#storage">Хранение</a>
+    <a href="#book">Запись</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Починим велосипед за день</h1>
+      <p>Веломастерская в Калининграде. Настраиваем, меняем запчасти и готовим велосипеды к сезону. Привезите утром, заберите вечером.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#book">Записаться на ремонт</a>
+        <a class="btn" href="#prices">Посмотреть цены</a>
+      </div>
+    </div>
+    <div class="wheel" aria-hidden="true">
+      <svg id="wheel" viewBox="-200 -200 400 400">
+        <circle r="186" fill="none" stroke="#14213D" stroke-width="22"/>
+        <circle r="186" fill="none" stroke="#2B3550" stroke-width="22" stroke-dasharray="3 9"/>
+        <circle r="166" fill="none" stroke="#8A94A6" stroke-width="6"/>
+        <g id="spokes" stroke="#8A94A6" stroke-width="1.6"></g>
+        <circle r="22" fill="#14213D"/>
+        <circle r="9" fill="#FF6B1A"/>
+      </svg>
+    </div>
+  </div>
+
+  <section class="prices" id="prices">
+    <div class="wrap">
+      <h2>Цены</h2>
+      <p class="lead">Цена работы без запчастей. Запчасти можно принести свои или купить у нас.</p>
+      <div class="price-grid">
+        <div>
+          <h3>Обслуживание</h3>
+          <div class="row"><span>Диагностика</span><span class="dots"></span><b>бесплатно</b></div>
+          <div class="row"><span>Базовое ТО</span><span class="dots"></span><b>1 500 ₽</b></div>
+          <div class="row"><span>Полное ТО с разборкой</span><span class="dots"></span><b>3 900 ₽</b></div>
+          <div class="row"><span>Настройка переключателей</span><span class="dots"></span><b>500 ₽</b></div>
+          <div class="row"><span>Регулировка тормозов</span><span class="dots"></span><b>400 ₽</b></div>
+        </div>
+        <div>
+          <h3>Ремонт</h3>
+          <div class="row"><span>Замена камеры</span><span class="dots"></span><b>350 ₽</b></div>
+          <div class="row"><span>Замена цепи</span><span class="dots"></span><b>450 ₽</b></div>
+          <div class="row"><span>Правка колеса</span><span class="dots"></span><b>от 600 ₽</b></div>
+          <div class="row"><span>Прокачка гидротормозов</span><span class="dots"></span><b>900 ₽</b></div>
+          <div class="row"><span>Сборка велосипеда из коробки</span><span class="dots"></span><b>2 000 ₽</b></div>
+        </div>
+      </div>
+      <p class="note">Если ремонт займёт больше одного дня, предупредим заранее и назовём точный срок.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Как проходит ремонт</h2>
+      <p class="lead">От заявки до выдачи обычно проходит один рабочий день.</p>
+      <ol class="steps-list">
+        <li><h3>Заявка</h3><p>Оставляете заявку на сайте или звоните. Выбираем удобный день.</p></li>
+        <li><h3>Осмотр</h3><p>Мастер смотрит велосипед при вас и называет цену до начала работы.</p></li>
+        <li><h3>Ремонт</h3><p>Делаем только то, о чём договорились. Старые запчасти отдаём.</p></li>
+        <li><h3>Выдача</h3><p>Пишем в мессенджер, когда велосипед готов. Можно проверить на месте.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="storage" id="storage">
+    <div class="wrap">
+      <div>
+        <h2>Зимнее хранение</h2>
+        <p>Велосипед стоит в сухом отапливаемом помещении с ноября по март. Весной отдаём его после базового ТО, готовым к первой поездке.</p>
+      </div>
+      <div class="price-tag">4 500 ₽<small>за весь сезон, ТО включено</small></div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div>
+        <h2>Запись на ремонт</h2>
+        <p class="lead">Перезвоним в течение часа и подтвердим время.</p>
+        <form id="form">
+          <label>Имя
+            <input name="name" required autocomplete="given-name">
+          </label>
+          <label>Телефон
+            <input name="phone" type="tel" required placeholder="+7 900 000-00-00" autocomplete="tel">
+          </label>
+          <label>Что нужно сделать
+            <select name="service">
+              <option>Диагностика</option>
+              <option>Базовое ТО</option>
+              <option>Полное ТО</option>
+              <option>Ремонт</option>
+              <option>Зимнее хранение</option>
+            </select>
+          </label>
+          <label>Удобный день
+            <input name="date" type="date" required>
+          </label>
+          <button class="btn btn-main" type="submit">Записаться</button>
+          <p class="done" id="done" role="status"></p>
+        </form>
+      </div>
+      <div class="contacts">
+        <h2>Контакты</h2>
+        <dl>
+          <div><dt>Адрес</dt><dd>Калининград, ул. Велосипедная, 7</dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+79000000000">+7 900 000-00-00</a></dd></div>
+          <div><dt>Часы работы</dt><dd>Пн–Сб 10:00–20:00<br>Вс выходной</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Спица, веломастерская. Учебный сайт для практической работы по информатике.</div>
+</footer>
+
+<script>
+  // Спицы колеса: 32 линии от втулки к ободу
+  const spokes = document.getElementById("spokes");
+  for (let i = 0; i < 32; i++) {
+    const a = (i / 32) * Math.PI * 2;
+    const hub = (i % 2 ? 1 : -1) * 0.35; // перекрёстное плетение
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", (Math.cos(a + hub) * 20).toFixed(1));
+    line.setAttribute("y1", (Math.sin(a + hub) * 20).toFixed(1));
+    line.setAttribute("x2", (Math.cos(a) * 164).toFixed(1));
+    line.setAttribute("y2", (Math.sin(a) * 164).toFixed(1));
+    spokes.appendChild(line);
+  }
+
+  // Колесо крутится при прокрутке страницы
+  const wheel = document.getElementById("wheel");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener("scroll", () => {
+      wheel.style.transform = `rotate(${scrollY * 0.25}deg)`;
+    }, { passive: true });
+  }
+
+  // Минимальная дата записи: сегодня
+  const date = document.querySelector('input[type="date"]');
+  date.min = new Date().toISOString().slice(0, 10);
+
+  // Отправка формы: показываем подтверждение
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const day = new Date(f.date.value).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+    const done = document.getElementById("done");
+    done.textContent = `${f.name.value}, вы записаны: ${f.service.value.toLowerCase()}, ${day}. Скоро перезвоним.`;
+    done.classList.add("show");
+    f.querySelector("button").textContent = "Заявка отправлена";
+  });
+</script>
+</body>
+</html>
