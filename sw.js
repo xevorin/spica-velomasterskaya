@@ -1,6 +1,6 @@
 // Кэш для офлайн-режима: сайт открывается без интернета после первого визита
-const CACHE = "spica-v2";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "img/wheel.webp"];
+const CACHE = "spica-v3";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (e) => {
       .then((res) => {
         if (res.ok || res.type === "opaque") {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
+          e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copy)));
         }
         return res;
       })
