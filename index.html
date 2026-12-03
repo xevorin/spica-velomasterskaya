@@ -2,7 +2,18 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Веломастерская «Спица» в Калининграде: ремонт и ТО велосипедов за один день, зимнее хранение.">
+<meta name="theme-color" content="#14213D">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Спица">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Спица — веломастерская</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +32,12 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     font-family: var(--body);
     font-size: 18px;
@@ -29,7 +45,12 @@
     color: var(--ink);
     background: var(--paper);
     overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
+  img, svg { max-width: none; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--chain); outline-offset: 3px; }
 
@@ -47,6 +68,7 @@
   }
   .logo svg { width: 30px; height: 30px; }
   .top nav { display: flex; gap: 28px; font-weight: 600; }
+  .top { padding-top: max(24px, env(safe-area-inset-top)); }
   .top nav a { text-decoration: none; }
   .top nav a:hover { color: var(--cobalt); }
 
@@ -86,7 +108,7 @@
     background: transparent; color: var(--ink);
     transition: background .2s, color .2s, transform .2s;
   }
-  .btn:hover { transform: translateY(-2px); }
+  @media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
   .btn-main { background: var(--chain); border-color: var(--chain); color: var(--white); }
   .btn-main:hover { background: var(--ink); border-color: var(--ink); }
 
@@ -153,8 +175,18 @@
   input, select {
     font: 400 17px var(--body); color: var(--ink);
     padding: 14px 16px; border-radius: 12px;
-    border: 2px solid #C9D0DC; background: var(--white);
+    border: 2px solid #C9D0DC; background-color: var(--white);
+    width: 100%; min-height: 54px;
+    -webkit-appearance: none; appearance: none;
   }
+  select {
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2314213D' stroke-width='2.2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+  }
+  input[type="date"] { display: block; text-align: left; }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+  button { -webkit-appearance: none; appearance: none; }
   input:focus, select:focus { border-color: var(--cobalt); outline: none; }
   form .btn { justify-self: start; margin-top: 6px; }
   .done {
@@ -167,10 +199,20 @@
   .contacts dt { color: var(--muted); font-size: 15px; }
   .contacts dd { font-size: 20px; font-weight: 600; }
 
-  footer { padding-block: 32px; border-top: 1px solid #D3D9E3; color: var(--muted); font-size: 15px; }
+  footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+  footer { padding-top: 32px; border-top: 1px solid #D3D9E3; color: var(--muted); font-size: 15px; }
 
   @media (max-width: 900px) {
-    .top nav { display: none; }
+    .top { flex-wrap: wrap; row-gap: 14px; }
+    .top nav {
+      order: 3; width: 100%; gap: 8px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .top nav::-webkit-scrollbar { display: none; }
+    .top nav a {
+      flex: none; padding: 10px 16px; border-radius: 999px;
+      background: var(--white); font-size: 15px;
+    }
     .hero { min-height: auto; padding-block: 24px 460px; }
     .wheel { width: 460px; height: 460px; top: auto; bottom: 10px; right: -140px; margin-top: 0; }
     .price-grid, .storage .wrap, .book .wrap { grid-template-columns: 1fr; gap: 40px; }
@@ -342,18 +384,25 @@
 
   // Минимальная дата записи: сегодня
   const date = document.querySelector('input[type="date"]');
-  date.min = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  date.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
   // Отправка формы: показываем подтверждение
   document.getElementById("form").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
-    const day = new Date(f.date.value).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+    const day = new Date(f.date.value + "T12:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
     const done = document.getElementById("done");
     done.textContent = `${f.name.value}, вы записаны: ${f.service.value.toLowerCase()}, ${day}. Скоро перезвоним.`;
     done.classList.add("show");
     f.querySelector("button").textContent = "Заявка отправлена";
   });
+
+  // Офлайн-режим и установка как приложения (PWA)
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+  }
 </script>
 </body>
 </html>
